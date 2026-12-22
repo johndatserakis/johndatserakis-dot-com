@@ -1,11 +1,11 @@
 .letter {
   fill: none;
-  stroke: currentColor;
+  stroke: var(--color-vinyl);
   stroke-width: 9;
 }
 
 .vinyl {
-  fill: oklch(0.2 0.006 270);
+  fill: var(--color-vinyl);
 }
 
 .groove {
