@@ -42,8 +42,8 @@ Both are optional and only used in production builds.
 
 | Variable                   | Purpose                         |
 | -------------------------- | ------------------------------- |
-| `VITE_GOOGLE_ANALYTICS_ID` | Google Analytics measurement ID |
-| `VITE_LOGROCKET_ID`        | LogRocket app ID                |
+| `VITE_PUBLIC_GOOGLE_ANALYTICS_ID` | Google Analytics measurement ID |
+| `VITE_PUBLIC_LOGROCKET_ID`        | LogRocket app ID                |
 
 ## Other
 

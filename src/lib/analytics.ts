@@ -23,12 +23,12 @@ const initGoogleAnalytics = (id: string) => {
 };
 
 export const initAnalytics = async () => {
-  const { VITE_GOOGLE_ANALYTICS_ID, VITE_LOGROCKET_ID } = import.meta.env;
+  const { VITE_PUBLIC_GOOGLE_ANALYTICS_ID, VITE_PUBLIC_LOGROCKET_ID } = import.meta.env;
 
-  if (VITE_GOOGLE_ANALYTICS_ID) initGoogleAnalytics(VITE_GOOGLE_ANALYTICS_ID);
+  if (VITE_PUBLIC_GOOGLE_ANALYTICS_ID) initGoogleAnalytics(VITE_PUBLIC_GOOGLE_ANALYTICS_ID);
 
-  if (VITE_LOGROCKET_ID) {
+  if (VITE_PUBLIC_LOGROCKET_ID) {
     const { default: LogRocket } = await import('logrocket');
-    LogRocket.init(VITE_LOGROCKET_ID);
+    LogRocket.init(VITE_PUBLIC_LOGROCKET_ID);
   }
 };
