@@ -1,0 +1,28 @@
+.letter {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 9;
+}
+
+.vinyl {
+  fill: oklch(0.2 0.006 270);
+}
+
+.groove {
+  fill: none;
+  stroke: oklch(0.5 0.01 270);
+  stroke-width: 0.5;
+}
+
+.label {
+  fill: var(--color-highlight);
+}
+
+.lettering {
+  fill: oklch(0.97 0.01 95);
+  font-family: var(--font-print);
+  font-size: 6.4px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-anchor: middle;
+}

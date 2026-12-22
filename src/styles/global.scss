@@ -1,0 +1,101 @@
+@use 'tokens';
+
+@layer reset, base;
+
+@font-face {
+  font-display: swap;
+  font-family: 'Source Sans 3';
+  font-weight: 200 900;
+  src: url('src/assets/fonts/source-sans-3-latin-wght-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-display: swap;
+  font-family: 'Shantell Sans';
+  font-weight: 300 800;
+  src: url('src/assets/fonts/shantell-sans-latin-wght-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-display: swap;
+  font-family: 'Covered By Your Grace';
+  src: url('src/assets/fonts/covered-by-your-grace-latin-400-normal.woff2') format('woff2');
+}
+
+@layer reset {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  ul,
+  ol {
+    list-style: none;
+  }
+
+  img,
+  svg {
+    display: block;
+    max-width: 100%;
+  }
+
+  button {
+    background: none;
+    border: 0;
+    color: inherit;
+    cursor: pointer;
+    font: inherit;
+    letter-spacing: inherit;
+  }
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-handwriting);
+    font-size: var(--text-md);
+    line-height: var(--line);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-print);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.05;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  a {
+    color: inherit;
+    font-family: var(--font-print);
+    font-size: 1.06em;
+    font-weight: 600;
+    line-height: 1;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-red-pen);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: var(--color-highlight);
+    color: var(--color-ink);
+  }
+}

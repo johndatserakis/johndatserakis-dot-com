@@ -1,0 +1,30 @@
+:root {
+  --color-paper: oklch(0.962 0.057 98);
+  --color-ink: oklch(0.27 0.09 266);
+  --color-rule: oklch(0.62 0.08 240 / 0.2);
+  --color-margin: oklch(0.6 0.17 20 / 0.35);
+  --color-red-pen: oklch(0.53 0.21 27);
+  --color-highlight: oklch(0.83 0.21 149);
+
+  --font-print: 'Source Sans 3', 'Helvetica Neue', Arial, sans-serif;
+  --font-handwriting: 'Shantell Sans', 'Comic Neue', 'Segoe Print', cursive;
+  --font-marker: 'Covered By Your Grace', 'Shantell Sans', cursive;
+  --text-sm: 0.9375rem;
+  --text-md: 1.0625rem;
+
+  --line: 2rem;
+  --space-1: 0.375rem;
+  --space-2: 0.75rem;
+  --space-3: 1.25rem;
+  --space-4: 2rem;
+  --space-5: 3rem;
+
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+:root[data-mode='1984'] {
+  --color-paper: oklch(0.88 0 0);
+  --color-ink: oklch(0.22 0 0);
+  --color-rule: oklch(0.4 0 0 / 0.16);
+  --color-highlight: oklch(0.72 0.16 27);
+}

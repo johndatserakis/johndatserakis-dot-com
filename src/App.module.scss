@@ -1,0 +1,116 @@
+@mixin ruled {
+  background: repeating-linear-gradient(
+      transparent 0 calc(var(--line) - 1px),
+      var(--color-rule) 0 var(--line)
+    )
+    0 calc(-0.22 * var(--line));
+}
+
+.notebook {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+
+  @media (width >= 50rem) {
+    display: grid;
+    grid-template-columns: minmax(22rem, 4fr) 3.5rem 7fr;
+    grid-template-rows: minmax(0, 1fr);
+    height: 100dvh;
+  }
+}
+
+.filters {
+  height: 0;
+  position: absolute;
+  width: 0;
+}
+
+.left {
+  @include ruled;
+
+  line-height: var(--line);
+
+  @media (width >= 50rem) and (height < 60rem) {
+    --line: 1.625rem;
+
+    font-size: 0.9375rem;
+  }
+
+  @media (width >= 50rem) and (height < 48rem) {
+    --line: 1.4375rem;
+
+    font-size: 0.875rem;
+  }
+
+  @media (width >= 50rem) {
+    overflow: hidden auto;
+  }
+}
+
+.binding {
+  background:
+    url('src/assets/binding-horizontal.svg') 50% 0 / 2rem 3.5rem repeat-x,
+    linear-gradient(
+      transparent 20%,
+      oklch(0.35 0.06 90 / 0.4) 48%,
+      oklch(0.25 0.04 90 / 0.65) 50%,
+      transparent 75%
+    );
+  height: 3.5rem;
+
+  @media (width >= 50rem) {
+    background:
+      url('src/assets/binding.svg') 0 0 / 3.5rem 2rem repeat-y,
+      linear-gradient(
+        90deg,
+        transparent 15%,
+        oklch(0.35 0.06 90 / 0.4) 48%,
+        oklch(0.25 0.04 90 / 0.65) 50%,
+        transparent 80%
+      );
+    height: auto;
+  }
+}
+
+.right {
+  display: grid;
+  flex: 1;
+
+  @media (width >= 50rem) {
+    overflow: hidden auto;
+  }
+}
+
+.sheet {
+  @include ruled;
+
+  display: grid;
+}
+
+.stamp {
+  bottom: 2rem;
+  position: fixed;
+  right: 2rem;
+}
+
+.stamp:not(:empty) {
+  background: var(--color-paper);
+  border: 4px solid var(--color-red-pen);
+  color: var(--color-red-pen);
+  font-family: var(--font-marker);
+  font-size: 2.25rem;
+  line-height: 1;
+  padding: var(--space-2) var(--space-3);
+  rotate: -5deg;
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation: stamp 0.25s var(--ease-out);
+  }
+}
+
+@keyframes stamp {
+  from {
+    opacity: 0;
+    scale: 1.8;
+  }
+}

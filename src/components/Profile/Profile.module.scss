@@ -1,0 +1,141 @@
+.profile {
+  display: grid;
+  gap: var(--line);
+  grid-template-columns: minmax(0, 1fr);
+  padding: var(--line) var(--space-3) var(--line) var(--space-5);
+
+  a {
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.2em;
+
+    &:hover {
+      background: var(--color-highlight);
+    }
+  }
+
+  h2 {
+    font-size: 1.5em;
+    line-height: var(--line);
+  }
+
+  @media (width < 90rem) {
+    padding-inline: var(--space-3) var(--space-2);
+  }
+}
+
+.header {
+  align-items: end;
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: calc(5 * var(--line)) 1fr;
+  height: calc(6 * var(--line));
+
+  h1 {
+    font-size: 2.75rem;
+    line-height: 1;
+    margin-block-start: var(--space-1);
+  }
+
+  @media (width < 90rem) {
+    gap: var(--space-3);
+
+    h1 {
+      font-size: 2.25rem;
+    }
+  }
+}
+
+.photo {
+  align-self: center;
+  background: oklch(0.98 0.005 95);
+  box-shadow:
+    0 1px 2px oklch(0.3 0.05 90 / 0.4),
+    0 0.5rem 1rem oklch(0.3 0.05 90 / 0.25);
+  padding: 0.5rem 0.5rem 1.5rem;
+  position: relative;
+  rotate: -3deg;
+
+  &::before {
+    background: oklch(0.97 0.02 95 / 0.55);
+    box-shadow: 0 1px 2px oklch(0.3 0.05 90 / 0.2);
+    content: '';
+    height: 1.5rem;
+    left: 50%;
+    position: absolute;
+    rotate: 4deg;
+    top: -0.8rem;
+    translate: -50% 0;
+    width: 5rem;
+  }
+
+  img {
+    height: auto;
+    width: 100%;
+  }
+}
+
+.logo {
+  width: 4.5rem;
+}
+
+.about p + p {
+  text-indent: 1.5rem;
+}
+
+.lead {
+  font-family: var(--font-print);
+  font-size: 1.3em;
+  font-weight: 600;
+  margin-block-end: var(--line);
+
+  a {
+    font-size: inherit;
+  }
+}
+
+.favorites {
+  display: flex;
+  flex-wrap: wrap;
+  font-family: var(--font-print);
+  font-size: 1.1em;
+  font-weight: 600;
+
+  li:not(:last-child)::after {
+    content: ',\00a0';
+  }
+
+  button {
+    line-height: inherit;
+
+    &:is(:hover, [aria-pressed='true']) {
+      background: var(--color-highlight);
+    }
+  }
+}
+
+.sticky {
+  background: linear-gradient(170deg, oklch(0.88 0.17 148), oklch(0.83 0.2 149));
+  box-shadow: 0 0.625rem 1rem -0.25rem oklch(0.3 0.05 90 / 0.4);
+  color: oklch(0.22 0.05 150);
+  max-width: 25rem;
+  padding: var(--space-2) var(--space-3);
+  rotate: 1.2deg;
+
+  blockquote {
+    font-family: var(--font-marker);
+    font-size: 1.5625rem;
+    line-height: 1.05;
+    text-wrap: balance;
+  }
+
+  figcaption {
+    font-size: var(--text-sm);
+    line-height: 1.2;
+    margin-block-start: var(--space-1);
+  }
+}
+
+:root[data-mode='1984'] .sticky {
+  background: oklch(0.8 0 0);
+  color: var(--color-ink);
+}

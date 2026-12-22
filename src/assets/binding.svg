@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="56" height="32" viewBox="0 0 56 32">
+  <defs>
+    <linearGradient id="wire" x2="0" y2="1">
+      <stop stop-color="#f4f5f5" />
+      <stop offset=".45" stop-color="#9ba1a5" />
+      <stop offset="1" stop-color="#4b5054" />
+    </linearGradient>
+  </defs>
+  <g fill="#2d2a1c">
+    <circle cx="9" cy="17" r="4.500" />
+    <circle cx="47" cy="17" r="4.500" />
+  </g>
+  <g fill="none" stroke-linecap="round">
+    <path d="M9 19C11 9 45 9 47 19" stroke="#0004" stroke-width="4" />
+    <path d="M9 17C10 3 46 3 47 17" stroke="url(#wire)" stroke-width="3.500" />
+  </g>
+</svg>
