@@ -1,0 +1,30 @@
+.favorites {
+  h2 {
+    font-size: var(--text-lg);
+  }
+
+  p {
+    color: var(--color-text-soft);
+    font-size: var(--text-sm);
+  }
+
+  ul {
+    column-gap: var(--space-3);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    margin-block-start: var(--space-1);
+  }
+
+  li {
+    padding-block: 0.125rem;
+  }
+
+  button {
+    text-align: start;
+    width: 100%;
+
+    &:is(:hover, [aria-pressed='true']) {
+      color: var(--color-accent);
+    }
+  }
+}

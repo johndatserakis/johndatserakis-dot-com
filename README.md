@@ -1,6 +1,6 @@
 # johndatserakis-dot-com
 
-The codebase for [johndatserakis.com](https://johndatserakis.com). Built using React, TypeScript, and Next.js.
+The codebase for [johndatserakis.com](https://johndatserakis.com). Built using React, TypeScript, and Vite.
 
 ## Links
 
@@ -11,13 +11,16 @@ The codebase for [johndatserakis.com](https://johndatserakis.com). Built using R
 
 ```bash
 # Install dependencies
-yarn
+pnpm install
 
 # Watch changes during local development
-yarn dev
+pnpm dev
 
-# Build library
-yarn build
+# Check types, lint, and tests
+pnpm typecheck && pnpm lint && pnpm test
+
+# Build for production
+pnpm build
 ```
 
 ## Other

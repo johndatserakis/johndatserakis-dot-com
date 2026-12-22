@@ -1,0 +1,116 @@
+.panel {
+  background: oklch(0.15 0.012 125);
+  border-block: 1px solid var(--color-frame);
+  bottom: 0;
+  display: grid;
+  gap: var(--space-2) var(--space-3);
+  grid-template-columns: 5.5rem 1fr;
+  margin-inline: calc(-1 * var(--space-3));
+  max-height: 70dvh;
+  overflow-y: auto;
+  padding: var(--space-3);
+  position: sticky;
+  z-index: 2;
+
+  &[data-open='false'] {
+    display: none;
+  }
+
+  &:focus {
+    outline: none;
+  }
+
+  @container inventory (width >= 34rem) {
+    align-items: center;
+    grid-template-columns: 9rem 1fr 13rem;
+    margin-inline: 0;
+    max-height: none;
+    padding: var(--space-2) var(--space-3);
+
+    &[data-open='false'] {
+      display: grid;
+    }
+  }
+}
+
+.close {
+  display: grid;
+  font-size: var(--text-lg);
+  height: 2.75rem;
+  place-items: center;
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 2.75rem;
+
+  @container inventory (width >= 34rem) {
+    display: none;
+  }
+}
+
+.stage {
+  height: 5.5rem;
+  perspective: 40rem;
+
+  @container inventory (width >= 34rem) {
+    height: 7rem;
+  }
+}
+
+.art {
+  height: 100%;
+  object-fit: contain;
+  width: 100%;
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation: turn 0.7s var(--ease-out);
+  }
+}
+
+.details {
+  h3 {
+    font-size: 1.625rem;
+    margin-block: 0.15rem 0.35rem;
+    overflow-wrap: anywhere;
+  }
+}
+
+.meta {
+  color: var(--color-text-soft);
+  font-size: var(--text-xs);
+  padding-inline-end: var(--space-4);
+}
+
+.links {
+  display: grid;
+  gap: 0.25rem;
+  grid-column: 1 / -1;
+
+  @container inventory (width >= 34rem) {
+    grid-column: auto;
+  }
+
+  a {
+    align-items: center;
+    background: linear-gradient(90deg, var(--color-accent-soft), transparent);
+    border-inline-start: 2px solid var(--color-accent);
+    color: var(--color-heading);
+    display: flex;
+    font-size: var(--text-sm);
+    gap: var(--space-1);
+    min-height: 2.5rem;
+    padding-inline: var(--space-2);
+    text-decoration: none;
+
+    &:hover {
+      background: var(--color-accent);
+      color: oklch(0.14 0 0);
+    }
+  }
+}
+
+@keyframes turn {
+  from {
+    transform: rotateY(-1turn) scale(0.7);
+  }
+}

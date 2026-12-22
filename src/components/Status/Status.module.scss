@@ -1,0 +1,86 @@
+.status {
+  display: grid;
+  gap: var(--space-3);
+  grid-template-columns: 8.25rem 1fr;
+}
+
+.portrait {
+  aspect-ratio: 4 / 5;
+  background: var(--color-panel);
+  border: 1px solid var(--color-frame);
+  filter: saturate(0.6) contrast(1.1) sepia(0.15);
+  height: auto;
+  object-fit: cover;
+  object-position: 50% 20%;
+  padding: 4px;
+  width: 100%;
+}
+
+.identity {
+  align-content: space-between;
+  display: grid;
+
+  h1 {
+    font-size: 2.5rem;
+  }
+}
+
+.logo {
+  width: 3.5rem;
+}
+
+.condition {
+  align-items: center;
+  background: var(--color-panel);
+  border: 1px solid var(--color-rule);
+  display: flex;
+  gap: var(--space-3);
+  grid-column: 1 / -1;
+  padding: var(--space-1) var(--space-2);
+
+  p {
+    color: var(--color-text-soft);
+    font-size: var(--text-sm);
+    line-height: 1.3;
+  }
+
+  strong {
+    color: var(--color-accent);
+    display: block;
+    font-size: var(--text-lg);
+    font-stretch: 80%;
+  }
+}
+
+.pulse {
+  fill: none;
+  flex: 1;
+  min-width: 0;
+  stroke: var(--color-accent);
+  stroke-linejoin: round;
+  stroke-width: 2;
+
+  @media (prefers-reduced-motion: no-preference) {
+    path {
+      animation: pulse 3s linear infinite;
+      stroke-dasharray: 100 100;
+    }
+  }
+}
+
+@keyframes pulse {
+  from {
+    stroke-dashoffset: 100;
+  }
+
+  70%,
+  85% {
+    opacity: 1;
+    stroke-dashoffset: 0;
+  }
+
+  to {
+    opacity: 0;
+    stroke-dashoffset: 0;
+  }
+}

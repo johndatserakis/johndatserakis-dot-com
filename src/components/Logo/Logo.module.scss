@@ -1,0 +1,19 @@
+.letterJ {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 8;
+}
+
+.letterD {
+  fill: var(--color-accent);
+}
+
+.groove {
+  fill: none;
+  stroke: var(--color-ground);
+  stroke-width: 2.5;
+}
+
+.hole {
+  fill: var(--color-ground);
+}

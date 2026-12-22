@@ -1,5 +1,5 @@
 {
-  "background_color": "#ffffff",
+  "background_color": "#11130e",
   "description": "Hey there! My name's John Datserakis and I'm a Senior Software Engineer from Boston's North Shore.",
   "display": "standalone",
   "icons": [
@@ -23,5 +23,5 @@
   "scope": "/",
   "short_name": "John Datserakis",
   "start_url": ".",
-  "theme_color": "#096BDE"
+  "theme_color": "#11130e"
 }

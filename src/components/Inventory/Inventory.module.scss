@@ -1,0 +1,210 @@
+.inventory {
+  container: inventory / inline-size;
+  max-width: 60rem;
+  padding: var(--space-3);
+
+  @media (width >= 80rem) {
+    padding: clamp(var(--space-4), 13dvh, 9rem) var(--space-4) var(--space-3) var(--space-2);
+  }
+}
+
+.header {
+  align-items: baseline;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-3);
+  margin-block-end: var(--space-2);
+
+  h2 {
+    font-size: var(--text-xl);
+    text-shadow: 0 1px 0.75rem oklch(0.13 0.012 120);
+  }
+}
+
+.filters {
+  background: var(--color-panel);
+  padding-inline: var(--space-2);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-3);
+
+  button {
+    border-block-end: 2px solid transparent;
+    min-height: 2.5rem;
+
+    &:hover {
+      color: var(--color-heading);
+    }
+
+    &[aria-pressed='true'] {
+      border-color: var(--color-accent);
+      color: var(--color-heading);
+    }
+  }
+
+  span {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.case {
+  @container inventory (width >= 34rem) {
+    background: linear-gradient(
+      160deg,
+      oklch(0.43 0.045 70),
+      oklch(0.27 0.03 65) 45%,
+      oklch(0.35 0.045 68)
+    );
+    border-radius: 0.75rem;
+    box-shadow:
+      0 1.75rem 3.5rem oklch(0 0 0 / 0.75),
+      inset 0 1px 0 oklch(0.63 0.06 80),
+      inset 0 -2px 0 oklch(0 0 0 / 0.6),
+      inset 0 0 0 6px oklch(0.2 0.02 60 / 0.55);
+    margin-block-end: var(--space-4);
+    padding: 1.375rem;
+    position: relative;
+
+    &::before,
+    &::after {
+      background: linear-gradient(
+        oklch(0.72 0.09 85),
+        oklch(0.47 0.07 80) 60%,
+        oklch(0.33 0.05 75)
+      );
+      border-radius: 3px;
+      bottom: -0.5625rem;
+      box-shadow: 0 2px 5px oklch(0 0 0 / 0.7);
+      content: '';
+      height: 1.125rem;
+      position: absolute;
+      width: 4.5rem;
+    }
+
+    &::before {
+      left: 12%;
+    }
+
+    &::after {
+      right: 12%;
+    }
+  }
+}
+
+.grid {
+  @container inventory (width >= 34rem) {
+    --grid-columns: 8;
+    --cell: calc((100cqi - 2.75rem) / var(--grid-columns));
+    --line: oklch(0.6 0.03 105 / 0.3);
+
+    background:
+      repeating-linear-gradient(90deg, var(--line) 0 1px, transparent 1px var(--cell)),
+      repeating-linear-gradient(var(--line) 0 1px, transparent 1px var(--cell)),
+      radial-gradient(ellipse at 50% 20%, oklch(0.32 0.025 120), oklch(0.19 0.015 125));
+    box-shadow:
+      inset 0 0 2.5rem oklch(0 0 0 / 0.7),
+      0 0 0 1px oklch(0 0 0 / 0.6);
+    display: grid;
+    grid-auto-flow: dense;
+    grid-auto-rows: var(--cell);
+    grid-template-columns: repeat(var(--grid-columns), var(--cell));
+    min-height: calc(3 * var(--cell));
+
+    li {
+      display: grid;
+      grid-column: span var(--columns);
+      grid-row: span var(--rows);
+      min-height: 0;
+      min-width: 0;
+    }
+  }
+
+  @container inventory (width >= 48rem) {
+    --grid-columns: 14;
+  }
+}
+
+.slot {
+  align-items: center;
+  border-block-start: 1px solid var(--color-rule);
+  display: grid;
+  gap: var(--space-2);
+  grid-template-columns: 3.5rem 1fr;
+  min-height: 3.75rem;
+  overflow-wrap: anywhere;
+  padding-block: var(--space-1);
+  text-align: start;
+  width: 100%;
+
+  &[aria-current='true'] {
+    color: var(--color-accent);
+  }
+
+  @container inventory (width >= 34rem) {
+    background: oklch(0.85 0.03 100 / 0.04);
+    border: 0;
+    box-shadow: inset 0 0 0 1px oklch(0.7 0.03 100 / 0.22);
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+    min-height: 0;
+    padding: 6%;
+    position: relative;
+
+    &:is(:hover, :focus-visible) {
+      background: oklch(0.85 0.03 100 / 0.12);
+      z-index: 1;
+    }
+
+    &[aria-current='true'] {
+      background: var(--color-accent-soft);
+      box-shadow:
+        inset 0 0 0 2px var(--color-accent),
+        inset 0 0 1.25rem var(--color-accent-soft),
+        0 0 1.5rem var(--color-accent-soft);
+    }
+  }
+}
+
+.art {
+  height: 3rem;
+  object-fit: contain;
+  width: 100%;
+
+  @container inventory (width >= 34rem) {
+    height: 100%;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition:
+      rotate 0.3s var(--ease-out),
+      scale 0.3s var(--ease-out);
+
+    .slot:hover & {
+      rotate: -3deg;
+      scale: 1.07;
+    }
+  }
+}
+
+.name {
+  @container inventory (width >= 34rem) {
+    background: oklch(0.13 0.012 125);
+    border: 1px solid var(--color-frame);
+    color: var(--color-heading);
+    font-size: var(--text-xs);
+    left: 50%;
+    line-height: 1.25;
+    max-width: 11rem;
+    opacity: 0;
+    padding: var(--space-1) var(--space-2);
+    pointer-events: none;
+    position: absolute;
+    text-align: center;
+    top: calc(100% - 0.5rem);
+    translate: -50% 0;
+    width: max-content;
+
+    .slot:is(:hover, :focus-visible) & {
+      opacity: 1;
+    }
+  }
+}
