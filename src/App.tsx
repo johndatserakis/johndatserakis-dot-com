@@ -3,6 +3,8 @@ import { useEffect, useState } from 'react';
 import { Intro } from 'src/components/Intro/Intro';
 import { Profile } from 'src/components/Profile/Profile';
 import { Projects } from 'src/components/Projects/Projects';
+import { ReplayButton } from 'src/components/ReplayButton/ReplayButton';
+import { useIntro } from 'src/hooks/useIntro';
 import { useSecretCode } from 'src/hooks/useSecretCode';
 
 import styles from './App.module.scss';
@@ -18,6 +20,7 @@ const PenFilter = () => (
 
 export const App = () => {
   const [isWatched, setIsWatched] = useState(false);
+  const { endIntro, isIntroPlaying, replayIntro } = useIntro();
   const toggleWatched = () => setIsWatched((current) => !current);
 
   useSecretCode('1984', toggleWatched);
@@ -35,8 +38,8 @@ export const App = () => {
   return (
     <main className={styles.notebook}>
       <PenFilter />
-      <Intro />
-      <div className={styles.left}>
+      {isIntroPlaying && <Intro onEnd={endIntro} />}
+      <div className={isIntroPlaying ? `${styles.left} ${styles.landing}` : styles.left}>
         <Profile isWatched={isWatched} onToggleWatched={toggleWatched} />
       </div>
       <div className={styles.binding} />
@@ -48,6 +51,7 @@ export const App = () => {
       <p className={styles.stamp} role="status">
         {isWatched && 'Big Brother is watching you'}
       </p>
+      {!isIntroPlaying && <ReplayButton onClick={replayIntro} />}
     </main>
   );
 };

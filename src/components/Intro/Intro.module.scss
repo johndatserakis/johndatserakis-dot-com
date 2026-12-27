@@ -8,10 +8,6 @@ $strip-count: 8;
   @media (prefers-reduced-motion: no-preference) {
     display: contents;
   }
-
-  :root[data-intro='done'] & {
-    display: none;
-  }
 }
 
 .definitions {
@@ -22,8 +18,7 @@ $strip-count: 8;
 
 .notes {
   fill: currentColor;
-  font-family: var(--font-marker);
-  letter-spacing: -0.03em;
+  font-family: var(--font-cursive);
 
   path {
     fill: none;
@@ -59,7 +54,6 @@ $strip-count: 8;
 .cover {
   --order: 0;
 
-  background: var(--color-vinyl);
   display: grid;
   overflow: hidden;
   place-items: center;
@@ -138,11 +132,6 @@ $strip-count: 8;
       width: calc(100% * #{$strip-count});
     }
   }
-}
-
-.marble {
-  inset: 0;
-  position: absolute;
 }
 
 .label {

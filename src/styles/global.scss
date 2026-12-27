@@ -22,6 +22,12 @@
   src: url('src/assets/fonts/covered-by-your-grace-latin-400-normal.woff2') format('woff2');
 }
 
+@font-face {
+  font-display: swap;
+  font-family: 'La Belle Aurore';
+  src: url('src/assets/fonts/la-belle-aurore-latin-400-normal.woff2') format('woff2');
+}
+
 @layer reset {
   *,
   *::before,

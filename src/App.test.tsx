@@ -63,3 +63,36 @@ describe('1984 mode', () => {
     expect(screen.getByRole('status').textContent).toBe('Big Brother is watching you');
   });
 });
+
+describe('intro', () => {
+  const queryIntro = () => screen.queryByText('This journal belongs to');
+  const queryReplayButton = () => screen.queryByRole('button', { name: 'Replay the intro' });
+
+  it('plays on load without a replay button', () => {
+    render(<App />);
+
+    expect(queryIntro()).not.toBeNull();
+    expect(queryReplayButton()).toBeNull();
+  });
+
+  it('is skipped with a key press', async () => {
+    render(<App />);
+
+    await userEvent.keyboard('{Escape}');
+
+    expect(queryIntro()).toBeNull();
+  });
+
+  it('can be replayed and skipped again', async () => {
+    render(<App />);
+
+    await userEvent.click(document.body);
+    expect(queryIntro()).toBeNull();
+
+    await userEvent.click(screen.getByRole('button', { name: 'Replay the intro' }));
+    expect(queryIntro()).not.toBeNull();
+
+    await userEvent.click(document.body);
+    expect(queryIntro()).toBeNull();
+  });
+});

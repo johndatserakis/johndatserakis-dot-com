@@ -1,0 +1,82 @@
+@use 'src/styles/mixins';
+
+.book {
+  bottom: 1.25rem;
+  height: 4.5rem;
+  position: fixed;
+  right: 1.25rem;
+  rotate: 5deg;
+  width: 3.5rem;
+  z-index: 8;
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation: arrive 0.5s var(--ease-out) backwards;
+    transition: rotate 0.3s var(--ease-out);
+  }
+
+  &:is(:hover, :focus-visible) {
+    rotate: -2deg;
+
+    .cover {
+      transform: perspective(20rem) rotateY(-125deg);
+    }
+  }
+
+  &:active {
+    scale: 0.94;
+  }
+}
+
+.page,
+.cover {
+  border-radius: 2px 6px 6px 2px;
+  inset: 0;
+  position: absolute;
+}
+
+.page {
+  @include mixins.ruled;
+
+  --line: 0.75rem;
+
+  align-content: center;
+  background-color: var(--color-paper);
+  box-shadow:
+    0 0 0 1px oklch(0.3 0.05 90 / 0.3),
+    0 0.375rem 0.75rem oklch(0.3 0.05 90 / 0.4);
+  color: var(--color-red-pen);
+  font-family: var(--font-marker);
+  font-size: 1.375rem;
+  line-height: 1;
+}
+
+.cover {
+  display: grid;
+  overflow: hidden;
+  place-items: center;
+  transform: perspective(20rem) rotateY(0deg);
+  transform-origin: 0 50%;
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition: transform 0.45s var(--ease-out);
+  }
+}
+
+.label {
+  background: var(--color-paper);
+  fill: none;
+  padding: 0.25rem;
+  position: relative;
+  stroke: var(--color-ink);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 5;
+  width: 2rem;
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    translate: 0 150%;
+  }
+}

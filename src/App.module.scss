@@ -44,13 +44,11 @@
     transform-origin: calc(100% + 1.75rem) 50%;
     z-index: 6;
   }
+}
 
+.landing {
   @media (width >= 50rem) and (prefers-reduced-motion: no-preference) {
     animation: land calc(var(--intro-turn) / 2) var(--intro-settle) var(--ease-land) backwards;
-
-    :root[data-intro='done'] & {
-      animation: none;
-    }
   }
 }
 
@@ -98,7 +96,7 @@
 .stamp {
   bottom: 2rem;
   position: fixed;
-  right: 2rem;
+  right: 6.5rem;
   z-index: 8;
 }
 
