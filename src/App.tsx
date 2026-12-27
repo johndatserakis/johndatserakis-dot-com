@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 
+import { Intro } from 'src/components/Intro/Intro';
 import { Profile } from 'src/components/Profile/Profile';
 import { Projects } from 'src/components/Projects/Projects';
 import { useSecretCode } from 'src/hooks/useSecretCode';
@@ -34,6 +35,7 @@ export const App = () => {
   return (
     <main className={styles.notebook}>
       <PenFilter />
+      <Intro />
       <div className={styles.left}>
         <Profile isWatched={isWatched} onToggleWatched={toggleWatched} />
       </div>

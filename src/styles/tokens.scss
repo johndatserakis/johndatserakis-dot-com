@@ -21,6 +21,12 @@
   --space-5: 3rem;
 
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-land: cubic-bezier(0.2, 0.5, 0.4, 1);
+
+  --intro-delay: 1.3s;
+  --intro-stagger: 0.32s;
+  --intro-turn: 1.2s;
+  --intro-settle: calc(var(--intro-delay) + 2 * var(--intro-stagger) + var(--intro-turn) / 2);
 }
 
 :root[data-mode='1984'] {
