@@ -32,6 +32,13 @@
       type="font/woff2"
       crossorigin
     />
+    <link
+      rel="preload"
+      href="/src/assets/fonts/la-belle-aurore-latin-400-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
     <link rel="manifest" href="/manifest.json" />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -51,22 +58,6 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@johndatserakis" />
     <meta name="twitter:creator" content="@johndatserakis" />
-
-    <script>
-      (() => {
-        const skipIntro = () => {
-          document.documentElement.dataset.intro = 'done';
-        };
-
-        try {
-          if (sessionStorage.getItem('intro')) skipIntro();
-          sessionStorage.setItem('intro', 'done');
-        } catch {}
-
-        addEventListener('click', skipIntro, { once: true });
-        addEventListener('keydown', skipIntro, { once: true });
-      })();
-    </script>
 
     <script type="application/ld+json">
       {
