@@ -1,0 +1,7 @@
+@mixin ruled {
+  background: repeating-linear-gradient(
+      transparent 0 calc(var(--line) - 1px),
+      var(--color-rule) 0 var(--line)
+    )
+    0 calc(-0.22 * var(--line));
+}

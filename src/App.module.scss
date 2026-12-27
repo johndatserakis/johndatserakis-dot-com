@@ -1,10 +1,4 @@
-@mixin ruled {
-  background: repeating-linear-gradient(
-      transparent 0 calc(var(--line) - 1px),
-      var(--color-rule) 0 var(--line)
-    )
-    0 calc(-0.22 * var(--line));
-}
+@use 'src/styles/mixins';
 
 .notebook {
   display: flex;
@@ -16,6 +10,8 @@
     grid-template-columns: minmax(22rem, 4fr) 3.5rem 7fr;
     grid-template-rows: minmax(0, 1fr);
     height: 100dvh;
+    overflow: clip;
+    position: relative;
   }
 }
 
@@ -26,8 +22,9 @@
 }
 
 .left {
-  @include ruled;
+  @include mixins.ruled;
 
+  background-color: var(--color-paper);
   line-height: var(--line);
 
   @media (width >= 50rem) and (height < 60rem) {
@@ -44,6 +41,16 @@
 
   @media (width >= 50rem) {
     overflow: hidden auto;
+    transform-origin: calc(100% + 1.75rem) 50%;
+    z-index: 6;
+  }
+
+  @media (width >= 50rem) and (prefers-reduced-motion: no-preference) {
+    animation: land calc(var(--intro-turn) / 2) var(--intro-settle) var(--ease-land) backwards;
+
+    :root[data-intro='done'] & {
+      animation: none;
+    }
   }
 }
 
@@ -69,6 +76,7 @@
         transparent 80%
       );
     height: auto;
+    z-index: 7;
   }
 }
 
@@ -82,7 +90,7 @@
 }
 
 .sheet {
-  @include ruled;
+  @include mixins.ruled;
 
   display: grid;
 }
@@ -91,6 +99,7 @@
   bottom: 2rem;
   position: fixed;
   right: 2rem;
+  z-index: 8;
 }
 
 .stamp:not(:empty) {
@@ -105,6 +114,12 @@
 
   @media (prefers-reduced-motion: no-preference) {
     animation: stamp 0.25s var(--ease-out);
+  }
+}
+
+@keyframes land {
+  from {
+    transform: perspective(200vmax) rotateY(90deg);
   }
 }
 

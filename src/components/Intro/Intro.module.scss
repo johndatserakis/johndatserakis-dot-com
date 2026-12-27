@@ -1,0 +1,223 @@
+@use 'src/styles/mixins';
+
+$strip-count: 8;
+
+.intro {
+  display: none;
+
+  @media (prefers-reduced-motion: no-preference) {
+    display: contents;
+  }
+
+  :root[data-intro='done'] & {
+    display: none;
+  }
+}
+
+.definitions {
+  height: 0;
+  position: absolute;
+  width: 0;
+}
+
+.notes {
+  fill: currentColor;
+  font-family: var(--font-marker);
+  letter-spacing: -0.03em;
+
+  path {
+    fill: none;
+    stroke: var(--color-red-pen);
+    stroke-linecap: round;
+    stroke-width: 3;
+  }
+}
+
+.red {
+  fill: var(--color-red-pen);
+}
+
+.cover,
+.page {
+  --turn-axis: 1, 0, 0;
+  --turn-angle: 180deg;
+  --turn-start: calc(var(--intro-delay) + var(--order) * var(--intro-stagger));
+
+  animation:
+    turn var(--intro-turn) var(--turn-start) both,
+    restack var(--intro-turn) var(--turn-start) step-end both,
+    clear 1ms calc(var(--intro-settle) + var(--intro-turn)) forwards;
+  inset: 0;
+  position: fixed;
+  transform-origin: 50% 0;
+
+  @media (width >= 50rem) {
+    position: absolute;
+  }
+}
+
+.cover {
+  --order: 0;
+
+  background: var(--color-vinyl);
+  display: grid;
+  overflow: hidden;
+  place-items: center;
+
+  @media (width >= 50rem) {
+    animation-name: none, none, clear;
+    grid-area: 1 / 1 / 2 / 3;
+    inset-inline-end: 1.75rem;
+  }
+}
+
+.page {
+  --order: calc(var(--page) + 1);
+
+  transform-style: preserve-3d;
+
+  @media (width >= 50rem) {
+    --order: var(--page);
+    --turn-axis: 0, 1, 0;
+    --turn-angle: -180deg;
+
+    grid-area: 1 / 3;
+    inset-inline-start: -1.75rem;
+    transform-origin: 0 50%;
+  }
+}
+
+.strip {
+  animation: curl var(--intro-turn) var(--turn-start) both;
+  background-color: var(--color-paper);
+  height: calc(100% / #{$strip-count});
+  inset: 0 0 auto;
+  position: absolute;
+  transform-origin: 50% 0;
+  transform-style: preserve-3d;
+
+  & & {
+    height: 100%;
+    inset-block-start: 100%;
+  }
+
+  @media (width >= 50rem) {
+    @include mixins.ruled;
+
+    background-color: var(--color-paper);
+    height: 100%;
+    inset: 0 auto 0 0;
+    transform-origin: 0 50%;
+    width: calc(100% / #{$strip-count});
+
+    & & {
+      inset: 0 auto 0 100%;
+      width: 100%;
+    }
+  }
+}
+
+.ink {
+  backface-visibility: hidden;
+  inset: 0;
+  overflow: hidden;
+  position: absolute;
+  transform: translateZ(1px);
+
+  svg {
+    height: calc(100% * #{$strip-count});
+    inset-block-start: calc(-100% * var(--strip));
+    max-width: none;
+    position: absolute;
+    width: 100%;
+
+    @media (width >= 50rem) {
+      height: 100%;
+      inset-block-start: 0;
+      inset-inline-start: calc(-100% * var(--strip));
+      width: calc(100% * #{$strip-count});
+    }
+  }
+}
+
+.marble {
+  inset: 0;
+  position: absolute;
+}
+
+.label {
+  background: var(--color-paper);
+  border: 3px double var(--color-ink);
+  font-family: var(--font-print);
+  font-size: 1.25rem;
+  font-weight: 600;
+  outline: 0.5rem solid var(--color-paper);
+  padding: var(--space-3);
+  position: relative;
+  text-align: center;
+}
+
+.owner {
+  font-family: var(--font-marker);
+  font-size: 3rem;
+  font-weight: 400;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+@keyframes turn {
+  from {
+    animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.7);
+    transform: perspective(200vmax) rotate3d(var(--turn-axis), 0deg);
+  }
+
+  50% {
+    animation-timing-function: var(--ease-land);
+    transform: perspective(200vmax) rotate3d(var(--turn-axis), calc(var(--turn-angle) / 2));
+  }
+
+  to {
+    transform: perspective(200vmax) rotate3d(var(--turn-axis), var(--turn-angle));
+  }
+}
+
+@keyframes curl {
+  from,
+  to {
+    transform: rotate3d(var(--turn-axis), 0deg);
+  }
+
+  30% {
+    background-color: color-mix(
+      in oklab,
+      var(--color-ink) calc(var(--strip) * 1.5%),
+      var(--color-paper)
+    );
+    transform: rotate3d(var(--turn-axis), calc(var(--turn-angle) * 0.055));
+  }
+
+  55% {
+    transform: rotate3d(var(--turn-axis), calc(var(--turn-angle) * 0.04));
+  }
+
+  80% {
+    transform: rotate3d(var(--turn-axis), calc(var(--turn-angle) * -0.018));
+  }
+}
+
+@keyframes restack {
+  from {
+    z-index: calc(5 - var(--order));
+  }
+
+  50%,
+  to {
+    z-index: calc(1 + var(--order));
+  }
+}
+
+@keyframes clear {
+  to {
+    visibility: hidden;
+  }
+}
