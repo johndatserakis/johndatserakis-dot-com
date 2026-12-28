@@ -56,7 +56,9 @@ export const Projects = () => {
             </div>
             <div className={styles.story}>
               <h3>
-                <span>{name}</span>
+                <a href={links[0].href} rel="noopener noreferrer" target="_blank">
+                  {name}
+                </a>
               </h3>
               <p>
                 <span className={styles.description}>{description}</span>

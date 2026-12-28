@@ -31,6 +31,16 @@ describe('projects', () => {
     );
   });
 
+  it('open their first link from the title', () => {
+    render(<App />);
+
+    const hrefs = screen
+      .getAllByRole('heading', { level: 3 })
+      .map((heading) => heading.querySelector('a')?.getAttribute('href'));
+
+    expect(hrefs).toEqual(projects.map(({ links }) => links[0].href));
+  });
+
   it('can be filtered by kind and reset', async () => {
     render(<App />);
 

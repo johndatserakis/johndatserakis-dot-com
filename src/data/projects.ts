@@ -2,13 +2,18 @@ import type { DoodleName } from 'src/components/Doodle/Doodle';
 
 export type ProjectKind = 'app' | 'open-source' | 'talk';
 
+interface ProjectLink {
+  label: string;
+  href: string;
+}
+
 export interface Project {
   id: string;
   name: string;
   kind: ProjectKind;
   doodle: DoodleName;
   description: string;
-  links: { label: string; href: string }[];
+  links: [ProjectLink, ...ProjectLink[]];
 }
 
 export const projectKindLabels: Record<ProjectKind, string> = {
