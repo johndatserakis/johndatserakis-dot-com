@@ -100,11 +100,11 @@
         no-repeat 0 60% / 0 75%;
       margin-inline: -0.4rem;
       padding-inline: 0.4rem;
-    }
-  }
 
-  .entry:is(:hover, :focus-within) & h3 span {
-    background-size: 100% 75%;
+      &:hover {
+        background-size: 100% 75%;
+      }
+    }
   }
 
   @media (prefers-reduced-motion: no-preference) {

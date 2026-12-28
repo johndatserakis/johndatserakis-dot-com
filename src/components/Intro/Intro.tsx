@@ -6,6 +6,10 @@ import styles from './Intro.module.scss';
 import { type Note, notebookPages } from './notes';
 
 const STRIP_COUNT = 8;
+const SHEET_WIDTH = 900;
+const SHEET_HEIGHT = 800;
+const SHEET_COLUMNS = 2;
+const SHEET_ROWS = 5;
 
 const Scrawl = ({ color, size, text, tilt, x, y }: Note) => (
   <text
@@ -17,14 +21,27 @@ const Scrawl = ({ color, size, text, tilt, x, y }: Note) => (
   </text>
 );
 
-const Strip = ({ index = 0, notesId }: { index?: number; notesId: string }) => (
+const Spread = ({ page }: { page: number }) => (
+  <g id={`spread-${page}`}>
+    {Array.from({ length: SHEET_COLUMNS * SHEET_ROWS }, (_, index) => (
+      <use
+        href={`#notes-${(page + index) % notebookPages.length}`}
+        key={index}
+        x={(index % SHEET_COLUMNS) * SHEET_WIDTH}
+        y={Math.floor(index / SHEET_COLUMNS) * SHEET_HEIGHT}
+      />
+    ))}
+  </g>
+);
+
+const Strip = ({ index = 0, page }: { index?: number; page: number }) => (
   <div className={styles.strip} style={{ '--strip': index } as CSSProperties}>
     <div className={styles.ink}>
-      <svg preserveAspectRatio="xMidYMid slice" viewBox="0 0 900 800">
-        <use href={`#${notesId}`} />
+      <svg viewBox={`0 0 ${SHEET_WIDTH} ${SHEET_HEIGHT}`}>
+        <use href={`#spread-${page}`} />
       </svg>
     </div>
-    {index < STRIP_COUNT - 1 && <Strip index={index + 1} notesId={notesId} />}
+    {index < STRIP_COUNT - 1 && <Strip index={index + 1} page={page} />}
   </div>
 );
 
@@ -45,6 +62,9 @@ export const Intro = ({ onEnd }: { onEnd: () => void }) => {
               <path d={marks} />
             </g>
           ))}
+          {notebookPages.map(({ marks }, index) => (
+            <Spread key={marks} page={index} />
+          ))}
         </defs>
       </svg>
       <div className={styles.cover}>
@@ -56,7 +76,7 @@ export const Intro = ({ onEnd }: { onEnd: () => void }) => {
       </div>
       {notebookPages.map(({ marks }, index) => (
         <div className={styles.page} key={marks} style={{ '--page': index } as CSSProperties}>
-          <Strip notesId={`notes-${index}`} />
+          <Strip page={index} />
         </div>
       ))}
     </div>
