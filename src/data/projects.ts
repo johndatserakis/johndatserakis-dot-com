@@ -24,6 +24,15 @@ export const projectKindLabels: Record<ProjectKind, string> = {
 
 export const projects: Project[] = [
   {
+    id: 'mapwits',
+    name: 'Mapwits',
+    kind: 'app',
+    doodle: 'map',
+    description:
+      'A free map quiz game. Find the states, provinces, and cities of 59 countries as fast as you can.',
+    links: [{ label: 'Play Mapwits', href: 'https://www.mapwits.com' }],
+  },
+  {
     id: 'rsvp-keeper',
     name: 'RSVP Keeper',
     kind: 'app',
@@ -61,24 +70,6 @@ export const projects: Project[] = [
       {
         label: 'View live demo',
         href: 'https://johndatserakis.github.io/file-upload-with-preview',
-      },
-    ],
-  },
-  {
-    id: 'find-the-state',
-    name: 'Find the State',
-    kind: 'open-source',
-    doodle: 'map',
-    description: 'Find all the States in the contiguous USA on a map. Simple enough..',
-    links: [
-      { label: 'View live', href: 'https://find-the-state.netlify.app' },
-      {
-        label: 'View Frontend on GitHub',
-        href: 'https://github.com/johndatserakis/find-the-state-ui',
-      },
-      {
-        label: 'View Backend on GitHub',
-        href: 'https://github.com/johndatserakis/find-the-state-api',
       },
     ],
   },
